@@ -17,7 +17,9 @@ const FRIENDLY_MESSAGES = {
   'too-many-requests': 'Demasiados intentos fallidos. Espera unos minutos antes de volver a intentarlo.',
   'invalid-current-password': 'La contraseña actual no es correcta.',
   'weak-password': 'La nueva contraseña debe tener al menos 6 caracteres.',
-  'not-authenticated': 'Tu sesión expiró. Vuelve a iniciar sesión.'
+  'not-authenticated': 'Tu sesión expiró. Vuelve a iniciar sesión.',
+  'connection-error':
+    'No se pudo conectar con la base de datos. Es probable que falte publicar las reglas de Firestore o activar el método de acceso "Correo/Contraseña" en Firebase Authentication.'
 }
 
 export function AdminAuthProvider({ children }) {
@@ -33,9 +35,13 @@ export function AdminAuthProvider({ children }) {
   }, [])
 
   const login = useCallback(async (password) => {
-    const result = await adminSignIn(password)
-    if (result.ok) return { ok: true }
-    return { ok: false, message: FRIENDLY_MESSAGES[result.reason] || 'No se pudo iniciar sesión. Intenta de nuevo.' }
+    try {
+      const result = await adminSignIn(password)
+      if (result.ok) return { ok: true }
+      return { ok: false, message: FRIENDLY_MESSAGES[result.reason] || 'No se pudo iniciar sesión. Intenta de nuevo.' }
+    } catch (err) {
+      return { ok: false, message: FRIENDLY_MESSAGES['connection-error'] }
+    }
   }, [])
 
   const logout = useCallback(async () => {

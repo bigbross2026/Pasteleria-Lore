@@ -46,7 +46,7 @@ function PromoForm({ initial, onCancel, onSave }) {
           onUploaded={({ url }) => setDraft((d) => ({ ...d, imageUrl: url }))}
         />
       </div>
-      <div className="grid sm:grid-cols-2 gap-3 mb-3">
+      <div className="grid grid-cols-1 gap-3 mb-3">
         <input
           value={draft.title}
           onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
@@ -70,7 +70,7 @@ function PromoForm({ initial, onCancel, onSave }) {
         rows={2}
         className="w-full rounded-xl border border-secondary px-4 py-2 bg-surface outline-none resize-none mb-3"
       />
-      <div className="grid sm:grid-cols-2 gap-3 mb-4">
+      <div className="grid grid-cols-1 gap-3 mb-4">
         <label className="text-sm">
           Inicio
           <input

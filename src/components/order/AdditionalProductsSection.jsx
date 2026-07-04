@@ -63,7 +63,7 @@ export default function AdditionalProductsSection() {
         <ShoppingBag className="text-primary" /> Productos adicionales
       </h2>
       <p className="text-text-muted mb-5">Complementa tu pedido con estos deliciosos extras.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {products.map((p) => (
           <AdditionalProductCard key={p.id} product={p} />
         ))}

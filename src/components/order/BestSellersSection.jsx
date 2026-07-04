@@ -31,7 +31,7 @@ export default function BestSellersSection({ onChoose }) {
       <h2 className="text-2xl font-semibold mb-5 flex items-center gap-2">
         <Flame className="text-primary" /> Los más pedidos
       </h2>
-      <div className="grid sm:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {topCakes.map((cake) => (
           <Card key={cake.id} hoverable>
             <CakeVisual cake={cake} />

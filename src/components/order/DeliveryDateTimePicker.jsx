@@ -83,7 +83,7 @@ export default function DeliveryDateTimePicker({ date, time, onChangeDate, onCha
           <p className="flex items-center gap-2 font-semibold mb-2 text-text-main">
             <Clock size={18} className="text-primary" /> Hora de entrega
           </p>
-          <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-4 gap-2">
             {timeSlots.map((t) => {
               const disabled = isTimeDisabled(date, t)
               const isSelected = t === time

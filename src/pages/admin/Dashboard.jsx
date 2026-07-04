@@ -34,7 +34,7 @@ export default function Dashboard() {
     <div>
       <h1 className="text-2xl font-semibold mb-6">¿Qué deseas hacer hoy?</h1>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+      <div className="grid grid-cols-2 gap-5">
         {MODULES.map(({ to, label, icon: Icon, pending }) => (
           <Link
             key={to}

@@ -27,7 +27,7 @@ export default function SatisfiedCustomersSection() {
       {testimonials.length === 0 ? (
         <p className="text-text-muted">Aún no hay experiencias publicadas. ¡Sé el primero en compartir la tuya!</p>
       ) : (
-        <div className="grid sm:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-5">
           {testimonials.map((testimonial) => (
             <Card key={testimonial.id}>
               <div className="flex gap-1 mb-3">

@@ -43,7 +43,7 @@ export default function CakeCustomizer({ cake, onChangeDesign, onConfirm }) {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 gap-8">
       {/* Imagen: ocupa la mitad de la pantalla en escritorio */}
       <div>
         <CakeVisual cake={cake} aspect="aspect-square" big />

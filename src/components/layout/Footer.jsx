@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-16 bg-header theme-transition">
-      <div className="max-w-6xl mx-auto px-5 py-10 grid gap-8 sm:grid-cols-3">
+      <div className="max-w-6xl mx-auto px-5 py-10 grid gap-8 grid-cols-1">
         <div>
           <h3 className="font-display text-lg font-semibold text-primary mb-2">{business.businessName}</h3>
           <p className="text-sm text-text-muted">

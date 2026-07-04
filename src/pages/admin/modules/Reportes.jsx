@@ -187,7 +187,7 @@ export default function Reportes() {
             </Button>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 gap-4 mb-6">
             <Card className="flex items-center gap-4">
               <ClipboardList size={32} className="text-primary" />
               <div>
@@ -261,7 +261,7 @@ export default function Reportes() {
 
       {tab === 'estadisticas' && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 gap-4 mb-6">
             <Card className="text-center">
               <ClipboardList size={24} className="mx-auto mb-2 text-primary" />
               <p className="text-xl font-display font-bold">{allTime.total}</p>
@@ -284,7 +284,7 @@ export default function Reportes() {
             </Card>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <Card>
               <h3 className="font-semibold mb-3">Pasteles más vendidos</h3>
               <StatBarChart data={toChartData(allTime.byCake)} emptyText="Todavía no hay pedidos entregados o pendientes." />

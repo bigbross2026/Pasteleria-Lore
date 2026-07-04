@@ -42,23 +42,35 @@ async function markBootstrapped() {
 // contraseña inicial documentada (LOREILI) para crear esa cuenta. Después
 // de ese primer uso, solo sirve la contraseña real ya configurada.
 export async function adminSignIn(password) {
-  const bootstrapped = await isBootstrapped()
-
-  if (!bootstrapped) {
-    if (password !== 'LOREILI') {
-      return { ok: false, reason: 'invalid-initial-password' }
-    }
-    await createUserWithEmailAndPassword(auth, ADMIN_EMAIL, password)
-    await markBootstrapped()
-    return { ok: true }
-  }
-
   try {
+    const bootstrapped = await isBootstrapped()
+
+    if (!bootstrapped) {
+      if (password !== 'LOREILI') {
+        return { ok: false, reason: 'invalid-initial-password' }
+      }
+      await createUserWithEmailAndPassword(auth, ADMIN_EMAIL, password)
+      await markBootstrapped()
+      return { ok: true }
+    }
+
     await signInWithEmailAndPassword(auth, ADMIN_EMAIL, password)
     return { ok: true }
   } catch (err) {
     if (err.code === 'auth/too-many-requests') {
       return { ok: false, reason: 'too-many-requests' }
+    }
+    if (err.code === 'auth/email-already-in-use') {
+      // El bootstrap ya se había hecho desde otro dispositivo justo antes.
+      try {
+        await signInWithEmailAndPassword(auth, ADMIN_EMAIL, password)
+        return { ok: true }
+      } catch {
+        return { ok: false, reason: 'invalid-password' }
+      }
+    }
+    if (err.code === 'permission-denied' || err.code === 'unavailable') {
+      return { ok: false, reason: 'connection-error' }
     }
     return { ok: false, reason: 'invalid-password' }
   }

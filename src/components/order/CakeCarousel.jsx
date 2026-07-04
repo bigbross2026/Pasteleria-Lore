@@ -26,7 +26,7 @@ export default function CakeCarousel({ cakes, onExpand, onChoose }) {
     <div className="relative">
       <button
         onClick={() => scrollBy(-280)}
-        className="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card shadow-lift items-center justify-center hover:bg-surface transition-colors"
+        className="hidden absolute -left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card shadow-lift items-center justify-center hover:bg-surface transition-colors"
         aria-label="Anterior"
       >
         <ChevronLeft size={20} />
@@ -44,7 +44,7 @@ export default function CakeCarousel({ cakes, onExpand, onChoose }) {
 
       <button
         onClick={() => scrollBy(280)}
-        className="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card shadow-lift items-center justify-center hover:bg-surface transition-colors"
+        className="hidden absolute -right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card shadow-lift items-center justify-center hover:bg-surface transition-colors"
         aria-label="Siguiente"
       >
         <ChevronRight size={20} />

@@ -25,7 +25,7 @@ export default function Home() {
       <WelcomeTutorial />
 
       {/* Encabezado / banner principal */}
-      <section className="max-w-6xl mx-auto px-5 pt-10 pb-8 grid md:grid-cols-2 gap-8 items-center">
+      <section className="max-w-6xl mx-auto px-5 pt-10 pb-8 grid grid-cols-1 gap-8 items-center">
         <div>
           <h1 className="text-4xl sm:text-5xl font-semibold leading-tight mb-4">
             Diseña el pastel perfecto para tu celebración
@@ -39,7 +39,7 @@ export default function Home() {
 
       {/* Menú principal */}
       <section className="max-w-6xl mx-auto px-5 pb-6">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 gap-5">
           {items.map((item) =>
             item.to === 'whatsapp' ? (
               <a

@@ -226,7 +226,7 @@ export default function CategoriesTab() {
                   {photos.length === 0 ? (
                     <p className="text-sm text-text-muted">Aún no hay fotografías en esta categoría.</p>
                   ) : (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 gap-3">
                       {photos.map((photo) => (
                         <div key={photo.id} className="relative">
                           <button onClick={() => setLightboxCake(photo)} className="block w-full">
@@ -289,7 +289,7 @@ export default function CategoriesTab() {
           <p className="text-sm text-text-muted mb-3">
             Estas fotos pertenecían a una categoría eliminada. Muévelas a otra para que vuelvan a ser visibles.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {orphanDesigns.map((photo) => (
               <div key={photo.id}>
                 <CakeVisual cake={{ ...photo, categoryId: null }} aspect="aspect-square" />

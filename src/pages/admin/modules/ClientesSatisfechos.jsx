@@ -148,7 +148,7 @@ export default function ClientesSatisfechos() {
       {pending.length > 0 && (
         <div className="mb-8">
           <h2 className="font-semibold mb-3">Pendientes de revisión ({pending.length})</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {pending.map((t) => <TestimonialCard key={t.id} item={t} ops={testimonialOps} notify={notify} />)}
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function ClientesSatisfechos() {
         {others.length === 0 ? (
           <p className="text-text-muted">Aún no hay publicaciones aprobadas o rechazadas.</p>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {others.map((t) => <TestimonialCard key={t.id} item={t} ops={testimonialOps} notify={notify} />)}
           </div>
         )}

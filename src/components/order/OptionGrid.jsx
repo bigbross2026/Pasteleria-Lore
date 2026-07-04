@@ -3,7 +3,7 @@
 // patrón visual, solo cambia la lista de opciones.
 export default function OptionGrid({ options, selectedId, onSelect, renderExtra }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <div className="grid grid-cols-2 gap-3">
       {options.map((opt) => {
         const isSelected = opt.id === selectedId
         return (

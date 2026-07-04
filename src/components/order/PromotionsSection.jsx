@@ -20,7 +20,7 @@ export default function PromotionsSection() {
         <h2 className="text-2xl font-semibold mb-5 flex items-center gap-2">
           <Percent className="text-primary" /> Promociones
         </h2>
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-5">
           {promotions.map((promo) => (
             <Card key={promo.id} className="flex gap-4">
               <PlaceholderMedia label={promo.title} imageUrl={promo.imageUrl} aspect="aspect-square" className="w-28 shrink-0" />

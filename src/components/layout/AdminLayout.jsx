@@ -3,6 +3,7 @@ import { LogOut, CakeSlice, Loader2 } from 'lucide-react'
 import { useAdminAuth } from '../../auth/AdminAuthContext'
 import NotificationBell from '../admin/NotificationBell'
 import ToastStack from '../admin/ToastStack'
+import PhoneFrame from './PhoneFrame'
 
 // Envuelve todas las páginas /admin/* (excepto la de acceso). Si el admin
 // no ha iniciado sesión, lo redirige a la pantalla de contraseña. Espera
@@ -26,33 +27,35 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-background theme-transition">
-      <header className="bg-header shadow-soft">
-        <div className="max-w-5xl mx-auto flex items-center justify-between px-5 py-4">
-          <div className="flex items-center gap-2 font-display text-lg font-semibold text-primary">
-            <CakeSlice size={24} />
-            Panel Administrador
+    <PhoneFrame>
+      <div className="min-h-full bg-background theme-transition">
+        <header className="bg-header shadow-soft sticky top-0 z-30">
+          <div className="flex items-center justify-between px-5 py-4">
+            <div className="flex items-center gap-2 font-display text-lg font-semibold text-primary">
+              <CakeSlice size={24} />
+              Panel Administrador
+            </div>
+            <div className="flex items-center gap-3">
+              <NotificationBell />
+              <button
+                onClick={async () => {
+                  await logout()
+                  navigate('/admin/acceso')
+                }}
+                className="flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors"
+              >
+                <LogOut size={18} /> Salir
+              </button>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <NotificationBell />
-            <button
-              onClick={async () => {
-                await logout()
-                navigate('/admin/acceso')
-              }}
-              className="flex items-center gap-2 text-sm font-medium text-text-muted hover:text-primary transition-colors"
-            >
-              <LogOut size={18} /> Salir
-            </button>
-          </div>
-        </div>
-      </header>
+        </header>
 
-      <main id="main-content" className="max-w-5xl mx-auto px-5 py-8">
-        <Outlet />
-      </main>
+        <main id="main-content" className="px-5 py-8">
+          <Outlet />
+        </main>
 
-      <ToastStack />
-    </div>
+        <ToastStack />
+      </div>
+    </PhoneFrame>
   )
 }
