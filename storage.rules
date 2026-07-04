@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// -----------------------------------------------------------------------
+// Reglas de Firebase Storage para Pastelería Lorenita.
+//
+// - Lectura pública: las fotos de diseños, productos, promociones y
+//   logotipo deben poder verse en el sitio público.
+// - Escritura: en general solo el administrador autenticado puede subir
+//   o borrar archivos (fotos de categorías, productos, promociones,
+//   logotipo). La carpeta "testimonials/" es la única excepción: ahí
+//   cualquier cliente puede subir sus propias fotos al compartir su
+//   experiencia, sin sesión de administrador.
+// - Todas las subidas están limitadas a imágenes de máximo 5 MB (ver
+//   también la validación en el cliente, src/firebase/storage.js) para
+//   evitar archivos pesados o maliciosos.
+//
+// Publicar: Firebase Console → Storage → Reglas → pega este archivo →
+// Publicar (o `firebase deploy --only storage`).
+// -----------------------------------------------------------------------
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    function isValidImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /testimonials/{fileName} {
+      allow read: if true;
+      allow create: if isValidImage();
+      allow update, delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImage();
+    }
+  }
+}

@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// -----------------------------------------------------------------------
+// Reglas de Firestore para Pastelería Lorenita.
+//
+// Modelo de seguridad:
+// - Hay una única cuenta "administradora" real en Firebase Authentication
+//   (ver src/firebase/auth.js). Cuando la app dice `request.auth != null`
+//   se refiere a esa sesión ya autenticada con la contraseña correcta.
+// - El catálogo (categorías, diseños, sabores, rellenos, tamaños,
+//   productos adicionales, promociones) y la configuración del negocio
+//   deben poder LEERSE públicamente: el sitio de la pastelería es
+//   público y no todos los visitantes tienen sesión de administrador.
+//   Solo el admin autenticado puede CREAR/EDITAR/ELIMINAR esos datos.
+// - Los pedidos ("orders") los CREA cualquier cliente al finalizar su
+//   compra (no tiene sesión), pero solo el admin puede LEERLOS, editarlos
+//   o borrarlos — así ningún visitante puede ver o alterar pedidos ajenos.
+// - Los testimonios ("testimonials") los puede CREAR cualquier cliente
+//   (formulario "Comparte tu experiencia"), y se leen públicamente para
+//   poder mostrar los aprobados; pero solo el admin puede aprobarlos,
+//   rechazarlos, editarlos o borrarlos.
+// - Los respaldos ("lorenita_backups") y contadores internos solo los
+//   puede leer o escribir el admin autenticado.
+//
+// Cómo publicar estas reglas: Firebase Console → Firestore Database →
+// Reglas → pega este archivo → Publicar. También se puede desplegar con
+// `firebase deploy --only firestore:rules` usando Firebase CLI.
+// -----------------------------------------------------------------------
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // Catálogo público: lectura para todos, escritura solo para el admin.
+    match /lorenita_categories/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_cake_designs/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_flavors/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_fillings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_sizes/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_additional_products_v2/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lorenita_promotions_v2/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Testimonios: cualquiera puede enviar el suyo; solo el admin modera.
+    match /lorenita_testimonials/{docId} {
+      allow read: if true;
+      allow create: if true
+        && request.resource.data.status == 'pending'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.photos is list
+        && request.resource.data.photos.size() <= 4;
+      allow update, delete: if isAdmin();
+    }
+
+    // Pedidos: cualquier cliente puede crear el suyo; solo el admin puede
+    // leer la lista completa, cambiar el estado o eliminarlos.
+    match /lorenita_orders/{docId} {
+      allow create: if true
+        && request.resource.data.status == 'Pendiente'
+        && request.resource.data.orderNumber is string
+        && request.resource.data.total is number;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Configuración del negocio: lectura pública (el sitio la necesita
+    // para mostrar WhatsApp, horario, módulos activos, etc.). Ya NO
+    // contiene ninguna contraseña — esa vive únicamente en Firebase
+    // Authentication. Solo el admin puede modificarla.
+    match /settings/business {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Contadores internos (número de pedido, estadísticas de más
+    // vendidos): lectura pública para poder calcular "más vendidos" en
+    // el sitio; la escritura ocurre vía transacción/incremento y se
+    // permite a cualquiera porque forma parte del flujo público de
+    // checkout (generar el siguiente número de pedido).
+    match /counters/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /stats/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Respaldos: exclusivos del administrador.
+    match /lorenita_backups/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

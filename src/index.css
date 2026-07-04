@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Valores por defecto; ThemeProvider los sobreescribe al montar. */
+  --color-primary: 236 100 149;
+  --color-primary-dark: 214 74 118;
+  --color-secondary: 255 214 224;
+  --color-accent: 255 176 201;
+  --color-background: 255 247 249;
+  --color-surface: 255 240 244;
+  --color-card: 255 255 255;
+  --color-header: 255 235 240;
+  --color-text: 74 44 55;
+  --color-text-muted: 150 110 122;
+  --color-button-text: 255 255 255;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-text-main font-body antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Transición suave para cualquier propiedad de color al cambiar de tema */
+.theme-transition, .theme-transition * {
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Foco visible accesible en toda la app */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+/* Enlace "saltar al contenido": invisible hasta que recibe foco por
+   teclado (Tab), práctica estándar de accesibilidad. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-button-text));
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.75rem 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}

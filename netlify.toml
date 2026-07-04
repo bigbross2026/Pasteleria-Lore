@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Necesario porque la app usa React Router (rutas del lado del cliente).
+# Sin esto, recargar una página como /admin o /crea-tu-pastel daría 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
