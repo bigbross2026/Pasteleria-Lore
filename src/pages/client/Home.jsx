@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import { CakeSlice, Percent, Heart, MessageCircle, Lock } from 'lucide-react'
-import PlaceholderMedia from '../../components/ui/PlaceholderMedia'
 import WelcomeTutorial from '../../components/order/WelcomeTutorial'
-import PromotionsSection from '../../components/order/PromotionsSection'
-import AdditionalProductsSection from '../../components/order/AdditionalProductsSection'
-import SatisfiedCustomersSection from '../../components/order/SatisfiedCustomersSection'
 import { useAdminData } from '../../data/AdminDataContext'
 import { getContactWhatsAppLink } from '../../utils/whatsapp'
 
+// Los menús de Promociones, Clientes Satisfechos y Productos Adicionales
+// viven ÚNICAMENTE dentro de sus propios botones. La página de inicio
+// solo muestra el menú principal: nada de contenido suelto antes de que
+// el cliente elija qué quiere ver.
 const MENU_ITEMS = (modules) => [
-  { to: '/crea-tu-pastel', icon: CakeSlice, label: 'Crea tu pastel', emoji: '🍰', show: true },
+  { to: '/crea-tu-pastel', icon: CakeSlice, label: 'Haga su pedido', emoji: '🍰', show: true },
   { to: '/promociones', icon: Percent, label: 'Promociones', emoji: '🎉', show: modules.promotions },
   { to: '/clientes-satisfechos', icon: Heart, label: 'Clientes satisfechos', emoji: '❤️', show: modules.satisfiedCustomers },
   { to: 'whatsapp', icon: MessageCircle, label: 'Comunícate con nosotros', emoji: '💬', show: true }
@@ -24,22 +24,16 @@ export default function Home() {
     <div className="theme-transition relative">
       <WelcomeTutorial />
 
-      {/* Encabezado / banner principal */}
-      <section className="max-w-6xl mx-auto px-5 pt-10 pb-8 grid grid-cols-1 gap-8 items-center">
-        <div>
-          <h1 className="text-4xl sm:text-5xl font-semibold leading-tight mb-4">
-            Diseña el pastel perfecto para tu celebración
-          </h1>
-          <p className="text-text-muted text-lg max-w-md">
-            Elige tu diseño, personalízalo a tu gusto y recíbelo listo para tu fiesta.
-          </p>
-        </div>
-        <PlaceholderMedia label="Banner principal" aspect="aspect-[4/3]" />
-      </section>
+      {/* Banner principal */}
+      <img
+        src="/images/banner-principal.webp"
+        alt={business.businessName}
+        className="w-full aspect-[4/3] object-cover"
+      />
 
       {/* Menú principal */}
-      <section className="max-w-6xl mx-auto px-5 pb-6">
-        <div className="grid grid-cols-2 gap-5">
+      <section className="px-5 py-6">
+        <div className="grid grid-cols-2 gap-4">
           {items.map((item) =>
             item.to === 'whatsapp' ? (
               <a
@@ -48,7 +42,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
                 className="flex flex-col items-center justify-center gap-2 bg-card rounded-card shadow-soft
-                           hover:shadow-lift hover:-translate-y-1 active:scale-95 transition-all duration-200
+                           hover:shadow-lift active:scale-95 transition-all duration-200
                            aspect-square p-4 text-center"
               >
                 <span className="text-3xl">{item.emoji}</span>
@@ -59,7 +53,7 @@ export default function Home() {
                 key={item.label}
                 to={item.to}
                 className="flex flex-col items-center justify-center gap-2 bg-card rounded-card shadow-soft
-                           hover:shadow-lift hover:-translate-y-1 active:scale-95 transition-all duration-200
+                           hover:shadow-lift active:scale-95 transition-all duration-200
                            aspect-square p-4 text-center"
               >
                 <span className="text-3xl">{item.emoji}</span>
@@ -70,11 +64,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PromotionsSection />
-      <AdditionalProductsSection />
-      <SatisfiedCustomersSection />
-
-      {/* Acceso casi invisible al panel administrador, además del enlace en el pie de página */}
+      {/* Acceso casi invisible al panel administrador */}
       <Link
         to="/admin/acceso"
         aria-label="Acceso administrador"

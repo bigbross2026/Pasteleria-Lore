@@ -14,6 +14,7 @@ const CreaTuPastel = lazy(() => import('./pages/client/CreaTuPastel'))
 const DesignViewer = lazy(() => import('./pages/client/DesignViewer'))
 const Promociones = lazy(() => import('./pages/client/Promociones'))
 const ClientesSatisfechos = lazy(() => import('./pages/client/ClientesSatisfechos'))
+const CompartirExperiencia = lazy(() => import('./pages/client/CompartirExperiencia'))
 const Contacto = lazy(() => import('./pages/client/Contacto'))
 
 const Login = lazy(() => import('./pages/admin/Login'))
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/diseno/:cakeId" element={<DesignViewer />} />
           <Route path="/promociones" element={<Promociones />} />
           <Route path="/clientes-satisfechos" element={<ClientesSatisfechos />} />
+          <Route path="/comparte-tu-experiencia" element={<CompartirExperiencia />} />
           <Route path="/contacto" element={<Contacto />} />
         </Route>
 

@@ -6,6 +6,7 @@ import ImageUploadField from '../../../components/admin/ImageUploadField'
 import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
 import PlaceholderMedia from '../../../components/ui/PlaceholderMedia'
+import Modal from '../../../components/common/Modal'
 import { useAdminData } from '../../../data/AdminDataContext'
 import { sanitizeText, isNonEmpty, isPositiveNumber } from '../../../utils/validation'
 
@@ -49,7 +50,7 @@ function ProductForm({ initial, onCancel, onSave }) {
 
   return (
     <Card className="mb-4">
-      <div className="mb-3 w-32">
+      <div className="mb-3 w-20">
         <ImageUploadField
           folder="products"
           currentUrl={draft.imageUrl}
@@ -118,6 +119,7 @@ export default function ProductosAdicionales() {
   const { additionalProducts, additionalProductOps } = useAdminData()
   const [creating, setCreating] = useState(false)
   const [editingId, setEditingId] = useState(null)
+  const [lightboxUrl, setLightboxUrl] = useState(null)
 
   return (
     <div>
@@ -142,8 +144,10 @@ export default function ProductosAdicionales() {
               }}
             />
           ) : (
-            <Card key={p.id} className="flex gap-4">
-              <PlaceholderMedia label={p.name} imageUrl={p.imageUrl} aspect="aspect-square" className="w-20 shrink-0" />
+            <Card key={p.id} className="flex gap-3">
+              <button onClick={() => p.imageUrl && setLightboxUrl(p.imageUrl)} className="shrink-0" aria-label="Ampliar fotografía">
+                <PlaceholderMedia label={p.name} imageUrl={p.imageUrl} aspect="aspect-square" className="w-14" />
+              </button>
               <div className="flex-1">
                 <p className="font-semibold flex items-center gap-2">
                   {p.name}
@@ -197,6 +201,10 @@ export default function ProductosAdicionales() {
           Nuevo producto
         </Button>
       )}
+
+      <Modal open={!!lightboxUrl} onClose={() => setLightboxUrl(null)} size="md">
+        {lightboxUrl && <img src={lightboxUrl} alt="Fotografía ampliada" className="w-full rounded-card" />}
+      </Modal>
     </div>
   )
 }

@@ -12,6 +12,12 @@ export function OrderProvider({ children }) {
   // Cada pastel en el pedido: { uid, cake, category, flavor, filling, size,
   //   date, time, price, message }
   const [cakes, setCakes] = useState([])
+  // Estado del modal de resumen/checkout, compartido para que cualquier
+  // pantalla (el botón flotante, o "Finalizar pedido" dentro del flujo de
+  // creación) pueda abrirlo sin necesidad de pasar props entre páginas.
+  const [summaryOpen, setSummaryOpen] = useState(false)
+  const openSummary = useCallback(() => setSummaryOpen(true), [])
+  const closeSummary = useCallback(() => setSummaryOpen(false), [])
   // Cada producto adicional: { uid, product, tier, quantity, price }
   const [additionalProducts, setAdditionalProducts] = useState([])
   // Promociones agregadas directamente desde la sección de Promociones.
@@ -142,6 +148,9 @@ export function OrderProvider({ children }) {
     total,
     itemCount,
     submitting,
+    summaryOpen,
+    openSummary,
+    closeSummary,
     addCake,
     removeCake,
     addAdditionalProduct,

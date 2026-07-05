@@ -1,25 +1,29 @@
 import { useMemo, useState } from 'react'
 import { Flame, Maximize2, CakeSlice } from 'lucide-react'
-import Card from '../ui/Card'
 import Button from '../ui/Button'
 import CakeVisual from './CakeVisual'
 import CakeLightbox from './CakeLightbox'
 import { useAdminData } from '../../data/AdminDataContext'
 import { useCakeStats } from '../../data/counters'
 
-// Combina estadísticas reales en vivo (pedidos ya finalizados, vía
-// Firestore) con una pequeña "semilla" inicial para que la sección no
-// aparezca vacía antes del primer pedido real.
-const SEED_STATS = { c1: 14, c8: 11, c3: 9, c6: 7, c2: 5 }
-
+// Ranking = impulso inicial que configura el admin (design.manualBoost,
+// editable en Pasteles → Categorías) + conteo real de pedidos en vivo.
+// Al principio, cuando no hay pedidos reales todavía, manda el impulso
+// que eligió el admin; con el tiempo, los pedidos reales van pesando más
+// y el ranking se actualiza solo, sin que nadie tenga que tocar nada.
 export default function BestSellersSection({ onChoose }) {
   const { getActiveDesigns } = useAdminData()
   const active = getActiveDesigns()
   const liveCounts = useCakeStats()
 
   const topCakes = useMemo(() => {
-    const stats = { ...SEED_STATS, ...liveCounts }
-    return [...active].sort((a, b) => (stats[b.id] || 0) - (stats[a.id] || 0)).slice(0, 3)
+    return [...active]
+      .sort((a, b) => {
+        const scoreA = (a.manualBoost || 0) + (liveCounts[a.id] || 0)
+        const scoreB = (b.manualBoost || 0) + (liveCounts[b.id] || 0)
+        return scoreB - scoreA
+      })
+      .slice(0, 3)
   }, [active, liveCounts])
 
   const [expanded, setExpanded] = useState(null)
@@ -27,23 +31,23 @@ export default function BestSellersSection({ onChoose }) {
   if (topCakes.length === 0) return null
 
   return (
-    <section className="max-w-6xl mx-auto px-5 py-10">
-      <h2 className="text-2xl font-semibold mb-5 flex items-center gap-2">
+    <section className="py-4">
+      <h2 className="text-lg font-semibold mb-3 flex items-center gap-2 px-1">
         <Flame className="text-primary" /> Los más pedidos
       </h2>
-      <div className="grid grid-cols-1 gap-5">
+      <div className="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory">
         {topCakes.map((cake) => (
-          <Card key={cake.id} hoverable>
-            <CakeVisual cake={cake} />
-            <div className="flex gap-2 mt-3">
-              <Button size="sm" variant="secondary" icon={Maximize2} onClick={() => setExpanded(cake)} className="flex-1">
+          <div key={cake.id} className="shrink-0 w-40 snap-center bg-card rounded-card shadow-soft p-2">
+            <CakeVisual cake={cake} aspect="aspect-square" />
+            <div className="flex gap-1.5 mt-2">
+              <Button size="sm" variant="secondary" icon={Maximize2} onClick={() => setExpanded(cake)} className="flex-1 !px-2">
                 Ver
               </Button>
-              <Button size="sm" icon={CakeSlice} onClick={() => onChoose(cake)} className="flex-1">
+              <Button size="sm" icon={CakeSlice} onClick={() => onChoose(cake)} className="flex-1 !px-2">
                 Elegir
               </Button>
             </div>
-          </Card>
+          </div>
         ))}
       </div>
 

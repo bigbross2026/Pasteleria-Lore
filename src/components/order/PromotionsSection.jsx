@@ -15,34 +15,33 @@ export default function PromotionsSection() {
   if (promotions.length === 0) return null
 
   return (
-    <section className="bg-surface theme-transition py-12">
-      <div className="max-w-6xl mx-auto px-5">
-        <h2 className="text-2xl font-semibold mb-5 flex items-center gap-2">
-          <Percent className="text-primary" /> Promociones
-        </h2>
-        <div className="grid grid-cols-1 gap-5">
-          {promotions.map((promo) => (
-            <Card key={promo.id} className="flex gap-4">
-              <PlaceholderMedia label={promo.title} imageUrl={promo.imageUrl} aspect="aspect-square" className="w-28 shrink-0" />
-              <div className="flex-1">
-                <h3 className="font-semibold">{promo.title}</h3>
-                <p className="text-sm text-text-muted mt-1 mb-2">{promo.description}</p>
-                <p className="flex items-center gap-1 text-xs text-text-muted mb-3">
-                  <CalendarRange size={14} />
-                  Vigente hasta {new Date(`${promo.endDate}T00:00:00`).toLocaleDateString('es-ES')}
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="font-display font-semibold text-primary text-lg">
-                    {formatCurrency(promo.price)}
-                  </span>
-                  <Button size="sm" icon={Plus} onClick={() => addPromotion(promo)}>
-                    Agregar
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+    <section className="px-5 py-6">
+      <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+        <Percent className="text-primary" /> Promociones
+      </h2>
+      {/* 2 tarjetas por fila: imagen arriba, detalles abajo */}
+      <div className="grid grid-cols-2 gap-3">
+        {promotions.map((promo) => (
+          <Card key={promo.id} className="p-3 flex flex-col">
+            <PlaceholderMedia label={promo.title} imageUrl={promo.imageUrl} aspect="aspect-square" className="mb-2" />
+            <h3 className="font-semibold text-sm leading-tight">{promo.title}</h3>
+            <p className="text-xs text-text-muted mt-1 line-clamp-2">{promo.description}</p>
+            <p className="flex items-center gap-1 text-[11px] text-text-muted mt-1">
+              <CalendarRange size={11} />
+              Hasta {new Date(`${promo.endDate}T00:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}
+            </p>
+            <div className="flex items-center justify-between mt-2">
+              <span className="font-display font-semibold text-primary text-sm">{formatCurrency(promo.price)}</span>
+              <button
+                onClick={() => addPromotion(promo)}
+                aria-label={`Agregar ${promo.title} al pedido`}
+                className="bg-primary text-button-text rounded-full p-1.5 hover:opacity-90 active:scale-95 transition-all"
+              >
+                <Plus size={14} />
+              </button>
+            </div>
+          </Card>
+        ))}
       </div>
     </section>
   )

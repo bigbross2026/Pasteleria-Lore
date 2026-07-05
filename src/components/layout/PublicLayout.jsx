@@ -1,13 +1,13 @@
-import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import PublicNavbar from './PublicNavbar'
 import Footer from './Footer'
 import PhoneFrame from './PhoneFrame'
 import FloatingTotalIndicator from '../order/FloatingTotalIndicator'
 import OrderSummaryModal from '../order/OrderSummaryModal'
+import { useOrder } from '../../context/OrderContext'
 
 export default function PublicLayout() {
-  const [summaryOpen, setSummaryOpen] = useState(false)
+  const { summaryOpen, openSummary, closeSummary } = useOrder()
 
   return (
     <PhoneFrame>
@@ -18,8 +18,8 @@ export default function PublicLayout() {
         </main>
         <Footer />
 
-        <FloatingTotalIndicator onClick={() => setSummaryOpen(true)} />
-        <OrderSummaryModal open={summaryOpen} onClose={() => setSummaryOpen(false)} />
+        <FloatingTotalIndicator onClick={openSummary} />
+        <OrderSummaryModal open={summaryOpen} onClose={closeSummary} />
       </div>
     </PhoneFrame>
   )

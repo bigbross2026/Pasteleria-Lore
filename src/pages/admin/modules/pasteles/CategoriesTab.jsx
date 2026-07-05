@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  Plus, Pencil, Trash2, Power, ImagePlus, ChevronDown, ChevronUp, Eye, EyeOff, ArrowRightLeft, Loader2
+  Plus, Pencil, Trash2, Power, ImagePlus, ChevronDown, ChevronUp, Eye, EyeOff, ArrowRightLeft, Loader2, Flame
 } from 'lucide-react'
 import Button from '../../../../components/ui/Button'
 import Card from '../../../../components/ui/Card'
@@ -262,6 +262,18 @@ export default function CategoriesTab() {
                               <Trash2 size={16} />
                             </button>
                           </div>
+                          <label className="flex items-center justify-center gap-1 mt-1 text-[10px] text-text-muted">
+                            <Flame size={11} className={photo.manualBoost ? 'text-primary' : ''} />
+                            Impulso:
+                            <input
+                              type="number"
+                              min="0"
+                              value={photo.manualBoost || 0}
+                              onChange={(e) => designOps.update(photo.id, { manualBoost: Number(e.target.value) || 0 })}
+                              title="Impulso inicial para 'Los más pedidos' (antes de tener pedidos reales)"
+                              className="w-10 text-center rounded-pill border border-secondary bg-surface"
+                            />
+                          </label>
                         </div>
                       ))}
                     </div>

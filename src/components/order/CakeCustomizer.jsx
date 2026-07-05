@@ -1,16 +1,17 @@
 import { useState } from 'react'
-import { RefreshCw, MessageSquareText, Check } from 'lucide-react'
+import { RefreshCw, MessageSquareText, Check, ShoppingBag } from 'lucide-react'
 import CakeVisual from './CakeVisual'
 import OptionGrid from './OptionGrid'
 import AnimatedPrice from './AnimatedPrice'
 import DeliveryDateTimePicker from './DeliveryDateTimePicker'
+import AdditionalProductsSection from './AdditionalProductsSection'
 import Button from '../ui/Button'
 import { useAdminData } from '../../data/AdminDataContext'
 import { calculateCakePrice } from '../../utils/pricing'
 import { sanitizeText } from '../../utils/validation'
 
 export default function CakeCustomizer({ cake, onChangeDesign, onConfirm }) {
-  const { getActiveFlavors, getActiveFillings, getActiveSizes, getCategoryById } = useAdminData()
+  const { getActiveFlavors, getActiveFillings, getActiveSizes, getCategoryById, business } = useAdminData()
   const flavors = getActiveFlavors()
   const fillings = getActiveFillings()
   const sizes = getActiveSizes()
@@ -22,6 +23,7 @@ export default function CakeCustomizer({ cake, onChangeDesign, onConfirm }) {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [message, setMessage] = useState('')
+  const [wantsAdditional, setWantsAdditional] = useState(null) // null | true | false
 
   const price = size ? calculateCakePrice({ sizePrice: size.price, surcharge: category?.surcharge || 0 }) : 0
 
@@ -95,6 +97,35 @@ export default function CakeCustomizer({ cake, onChangeDesign, onConfirm }) {
                 className="w-full rounded-pill border border-secondary px-4 py-2 bg-surface outline-none"
               />
             </label>
+          </section>
+        )}
+
+        {size && business.modules.additionalProducts && (
+          <section className="animate-fade-in-up bg-surface rounded-card p-4">
+            <p className="flex items-center gap-2 font-semibold mb-3 text-text-main">
+              <ShoppingBag size={18} className="text-primary" /> ¿Le gustaría adicionar algún tipo de bocaditos a su pedido?
+            </p>
+            <div className="flex gap-3">
+              <Button
+                size="sm"
+                variant={wantsAdditional === true ? 'primary' : 'secondary'}
+                onClick={() => setWantsAdditional(true)}
+              >
+                Sí
+              </Button>
+              <Button
+                size="sm"
+                variant={wantsAdditional === false ? 'primary' : 'secondary'}
+                onClick={() => setWantsAdditional(false)}
+              >
+                No
+              </Button>
+            </div>
+            {wantsAdditional && (
+              <div className="mt-4 -mx-4">
+                <AdditionalProductsSection />
+              </div>
+            )}
           </section>
         )}
 

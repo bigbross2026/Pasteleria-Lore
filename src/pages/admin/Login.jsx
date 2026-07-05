@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { KeyRound, CakeSlice } from 'lucide-react'
+import { useNavigate, Link } from 'react-router-dom'
+import { KeyRound, CakeSlice, ArrowLeft } from 'lucide-react'
 import { useAdminAuth } from '../../auth/AdminAuthContext'
 import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
@@ -33,7 +33,13 @@ export default function Login() {
 
   return (
     <PhoneFrame>
-      <div className="min-h-full flex items-center justify-center bg-background px-5 theme-transition">
+      <div className="min-h-full flex items-center justify-center bg-background px-5 theme-transition relative">
+        <Link
+          to="/"
+          className="absolute top-5 left-5 inline-flex items-center gap-1 text-sm text-text-muted hover:text-primary"
+        >
+          <ArrowLeft size={16} /> Volver al inicio
+        </Link>
         <Card className="w-full max-w-sm text-center">
           <div className="flex justify-center mb-4 text-primary">
             <CakeSlice size={40} strokeWidth={1.5} />

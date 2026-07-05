@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Heart, Check, X, Trash2, Pencil, Image as ImageIcon } from 'lucide-react'
+import { Heart, Check, X, Trash2, Pencil, Image as ImageIcon, Share2 } from 'lucide-react'
 import AdminModuleHeader from '../../../components/admin/AdminModuleHeader'
 import ModuleVisibilityToggle from './ModuleVisibilityToggle'
 import Card from '../../../components/ui/Card'
@@ -130,10 +130,19 @@ function TestimonialCard({ item, ops, notify }) {
 }
 
 export default function ClientesSatisfechos() {
-  const { testimonials, testimonialOps } = useAdminData()
+  const { testimonials, testimonialOps, business } = useAdminData()
   const { notify } = useNotify()
   const pending = testimonials.filter((t) => t.status === 'pending')
   const others = testimonials.filter((t) => t.status !== 'pending')
+
+  function copyShareLink() {
+    const link = `${window.location.origin}/comparte-tu-experiencia`
+    const message = `¡Gracias por elegir ${business.businessName}! 💛 Nos encantaría que compartas los momentos que viviste con tu torta. Cuéntanos tu experiencia y súbenos tus fotos aquí: ${link}`
+    navigator.clipboard
+      .writeText(message)
+      .then(() => notify('success', 'Mensaje copiado. Ya puedes pegarlo en WhatsApp.'))
+      .catch(() => notify('error', 'No se pudo copiar. Copia el enlace manualmente: ' + link))
+  }
 
   return (
     <div>
@@ -144,6 +153,19 @@ export default function ClientesSatisfechos() {
       />
 
       <ModuleVisibilityToggle settingKey="satisfiedCustomers" label="Mostrar clientes satisfechos a los clientes" />
+
+      <Card className="mb-6">
+        <p className="font-semibold mb-1 flex items-center gap-2">
+          <Share2 size={18} className="text-primary" /> Invita a tus clientes a compartir
+        </p>
+        <p className="text-sm text-text-muted mb-3">
+          Copia este mensaje y envíalo por WhatsApp. Al abrir el enlace, el cliente va directo al formulario de
+          fotos y mensaje, sin pasar por el resto de la página.
+        </p>
+        <Button size="sm" icon={Share2} onClick={copyShareLink}>
+          Copiar enlace para compartir
+        </Button>
+      </Card>
 
       {pending.length > 0 && (
         <div className="mb-8">

@@ -6,6 +6,7 @@ import ImageUploadField from '../../../components/admin/ImageUploadField'
 import Card from '../../../components/ui/Card'
 import Button from '../../../components/ui/Button'
 import PlaceholderMedia from '../../../components/ui/PlaceholderMedia'
+import Modal from '../../../components/common/Modal'
 import { useAdminData } from '../../../data/AdminDataContext'
 import { sanitizeText, isNonEmpty, isPositiveNumber } from '../../../utils/validation'
 
@@ -38,7 +39,7 @@ function PromoForm({ initial, onCancel, onSave }) {
 
   return (
     <Card className="mb-4">
-      <div className="mb-3 w-32">
+      <div className="mb-3 w-20">
         <ImageUploadField
           folder="promotions"
           currentUrl={draft.imageUrl}
@@ -102,6 +103,7 @@ export default function Promociones() {
   const { promotions, promotionOps } = useAdminData()
   const [creating, setCreating] = useState(false)
   const [editingId, setEditingId] = useState(null)
+  const [lightboxUrl, setLightboxUrl] = useState(null)
 
   const today = new Date().toISOString().slice(0, 10)
 
@@ -129,8 +131,14 @@ export default function Promociones() {
               }}
             />
           ) : (
-            <Card key={promo.id} className="flex gap-4">
-              <PlaceholderMedia label={promo.title} imageUrl={promo.imageUrl} aspect="aspect-square" className="w-20 shrink-0" />
+            <Card key={promo.id} className="flex gap-3">
+              <button
+                onClick={() => promo.imageUrl && setLightboxUrl(promo.imageUrl)}
+                className="shrink-0"
+                aria-label="Ampliar fotografía"
+              >
+                <PlaceholderMedia label={promo.title} imageUrl={promo.imageUrl} aspect="aspect-square" className="w-14" />
+              </button>
               <div className="flex-1">
                 <p className="font-semibold flex items-center gap-2 flex-wrap">
                   {promo.title}
@@ -183,6 +191,10 @@ export default function Promociones() {
           Nueva promoción
         </Button>
       )}
+
+      <Modal open={!!lightboxUrl} onClose={() => setLightboxUrl(null)} size="md">
+        {lightboxUrl && <img src={lightboxUrl} alt="Fotografía ampliada" className="w-full rounded-card" />}
+      </Modal>
     </div>
   )
 }
